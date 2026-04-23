@@ -82,6 +82,7 @@ export async function bulkMarkAttendance(tenantId: string, input: {
         markedBy: input.markedBy ?? null,
         updatedAt: now,
       },
+      setWhere: eq(hrAttendance.tenantId, tenantId),
     })
     .returning();
 }
